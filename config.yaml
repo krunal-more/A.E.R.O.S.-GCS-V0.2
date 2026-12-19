@@ -1,0 +1,22 @@
+# A.E.R.O.S. Unified GCS v0.2 Production Configuration
+mode: SITL                # SITL | ROS2 | MESH_LIVE
+host: 0.0.0.0
+port: 8765
+security:
+  production_hardening: true   # Disables /docs & /openapi.json, enforces HttpOnly session token & strict headers
+  require_session_cookie: true
+home:
+  lat: 34.1650
+  lon: 77.5840
+  elev_m: 3524.0
+  grid: "43S"
+mavlink:
+  listen_endpoints:
+    - "udpin:0.0.0.0:14550"
+    - "udpin:0.0.0.0:14560"
+    - "udpin:0.0.0.0:14570"
+  heartbeat_timeout_s: 5.0
+swarm:
+  default_stagger_m: 2.0
+  default_spacing_m: 8.0
+  min_safe_distance_m: 4.0
